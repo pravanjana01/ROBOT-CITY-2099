@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ROBOT CITY 2099 | The Future Begins</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/ultimate-upgrade.css">
+
+    <!-- Three.js 3D Library -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Project JavaScript Files -->
+    <script defer src="js/city3d.js"></script>
+    <script defer src="js/robot3d.js"></script>
+    <script defer src="js/human.js"></script>
+    <script defer src="js/voice.js"></script>
+    <script defer src="js/story.js"></script>
+    <script defer src="js/interaction.js"></script>
+    <script defer src="js/animation.js"></script>
+    <script defer src="js/camera.js"></script>
+    <script defer src="js/script.js"></script>
+    <script src="js/music.js" defer></script>
+    <script src="js/ultimate-upgrade.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-core">🤖</div>
+            <h1>ROBOT CITY 2099</h1>
+            <p>INITIALIZING FUTURE WORLD...</p>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- BACKGROUND EFFECT -->
+    <div class="background-effects">
+        <div class="stars"></div>
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="logo">
+            <span class="logo-icon">🤖</span>
+            <span>ROBOT CITY <strong>2099</strong></span>
+        </div>
+
+        <nav class="main-nav">
+            <a href="#home">HOME</a>
+            <a href="#city">CITY</a>
+            <a href="#characters">CHARACTERS</a>
+            <a href="#missions">MISSIONS</a>
+        </nav>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <p class="hero-tag">WELCOME TO THE YEAR 2099</p>
+
+                <h1>
+                    THE FUTURE
+                    <span>BEGINS HERE</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore a futuristic world where humans and
+                    intelligent robots live together.
+                </p>
+
+                <a href="#city" class="primary-button">
+                    ENTER THE CITY
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hologram-ring"></div>
+                <div class="hero-robot-icon">🤖</div>
+            </div>
+        </section>
+
+        <!-- 3D CITY -->
+        <section id="city" class="city-section">
+            <div class="section-heading">
+                <p>EXPLORE THE FUTURE</p>
+                <h2>THE FUTURISTIC CITY</h2>
+                <span>WELCOME TO ROBOT CITY 2099</span>
+            </div>
+
+            <div id="city3d-container" class="city3d-container"></div>
+
+            <div class="city-info">
+                <div>
+                    <span class="info-label">LOCATION</span>
+                    <strong>ROBOT CITY</strong>
+                </div>
+
+                <div>
+                    <span class="info-label">YEAR</span>
+                    <strong>2099</strong>
+                </div>
+
+                <div>
+                    <span class="info-label">STATUS</span>
+                    <strong class="online-text">OPERATIONAL</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHARACTERS -->
+        <section id="characters" class="characters-section">
+
+            <div class="section-heading">
+                <p>MEET YOUR COMPANIONS</p>
+                <h2>THE CHARACTERS</h2>
+                <span>YOUR FRIENDS IN THE FUTURE WORLD</span>
+            </div>
+
+            <!-- ROBO 3D STAGE -->
+            <div class="character-stage">
+                <div class="character-title">
+                    <h3>ROBO</h3>
+                    <p>YOUR AI CITY ASSISTANT</p>
+                    <span class="character-status">
+                        ● READY TO HELP
+                    </span>
+                </div>
+
+                <div id="robot3d-container" class="robot3d-container"></div>
+
+                <div class="robot-controls">
+                    <button id="walkButton" class="control-button">
+                        WALK ROBOT
+                    </button>
+
+                    <button id="waveButton" class="control-button">
+                        WAVE HAND
+                    </button>
+
+                    <button id="danceButton" class="control-button">
+                        DANCE
+                    </button>
+                </div>
+            </div>
+
+            <!-- HUMAN CHARACTER -->
+            <div class="character-stage human-stage">
+                <div class="character-title">
+                    <h3>ARIA</h3>
+                    <p>YOUR HUMAN FRIEND</p>
+                    <span class="character-status">
+                        ● READY TO EXPLORE
+                    </span>
+                </div>
+
+                <div id="human3d-container" class="human3d-container"></div>
+
+                <button id="humanTalkButton" class="control-button">
+                    TALK TO ARIA
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ROBO CHAT -->
+        <section id="assistant" class="assistant-section">
+            <div class="section-heading">
+                <p>ARTIFICIAL INTELLIGENCE</p>
+                <h2>TALK WITH ROBO</h2>
+                <span>YOUR PERSONAL AI COMPANION</span>
+            </div>
+
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <span class="status-dot"></span>
+                    ROBO AI ASSISTANT
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="bot-message">
+                        Hello! I am Robo. Welcome to Robot City 2099.
+                        What would you like to discover today?
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Talk to Robo..."
+                    >
+
+                    <button id="sendButton" class="primary-button">
+                        SEND
+                    </button>
+
+                    <button id="voiceButton" class="control-button">
+                        🎤 VOICE
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSIONS -->
+        <section id="missions" class="missions-section">
+            <div class="section-heading">
+                <p>YOUR ADVENTURE STARTS NOW</p>
+                <h2>MISSION CENTER</h2>
+                <span>CHOOSE YOUR NEXT CHALLENGE</span>
+            </div>
+
+            <div class="mission-grid">
+
+                <div class="mission-card">
+                    <div class="mission-icon">🧠</div>
+                    <h3>MEMORY MASTER</h3>
+                    <p>Test your memory and observation skills.</p>
+                    <button id="memoryMission" class="control-button">
+                        START MISSION
+                    </button>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">🔍</div>
+                    <h3>DETECTIVE MISSION</h3>
+                    <p>Explore clues and solve the mystery.</p>
+                    <button id="detectiveMission" class="control-button">
+                        START MISSION
+                    </button>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-icon">⚡</div>
+                    <h3>SPEED CHALLENGE</h3>
+                    <p>Challenge your speed and thinking.</p>
+                    <button id="speedMission" class="control-button">
+                        START MISSION
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="missionDisplay" class="mission-display">
+                <p>SELECT A MISSION TO BEGIN YOUR ADVENTURE.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <h2>ROBOT CITY 2099</h2>
+        <p>THE FUTURE IS NOT A DREAM. IT IS OUR CREATION.</p>
+        <span>CREATED WITH PASSION | 2099</span>
+    </footer>
+
+</body>
+</html>

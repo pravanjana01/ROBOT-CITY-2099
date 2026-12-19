@@ -1,0 +1,158 @@
+/* ROBOT CITY 2099 - FINAL CINEMATIC UPGRADE */
+:root {
+    --hud-cyan: #00eaff;
+    --hud-glass: rgba(4, 17, 39, .82);
+}
+.loading-screen {
+    transition: opacity .75s ease, visibility .75s ease;
+}
+.loading-screen.loading-complete {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+body.future-entry .hero-content {
+    animation: futureReveal 1.25s cubic-bezier(.2,.75,.2,1) both;
+}
+body.future-entry .hero-decoration {
+    animation: futureReveal 1.5s .15s cubic-bezier(.2,.75,.2,1) both;
+}
+@keyframes futureReveal {
+    from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: box-shadow .3s ease, background .3s ease;
+}
+.main-header.scrolled {
+    box-shadow: 0 8px 30px rgba(0,234,255,.12);
+    background: rgba(3,8,22,.96);
+}
+.section-heading h2, .hero-content h1 span {
+    text-shadow: 0 0 18px rgba(0,234,255,.22);
+}
+.city3d-container, .robot3d-container, .human3d-container, .chat-panel, .mission-card {
+    isolation: isolate;
+}
+.city3d-container::after, .robot3d-container::after, .human3d-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 5px,
+        rgba(0,234,255,.025) 6px
+    );
+}
+.city-hud {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    width: min(245px, calc(100% - 32px));
+    padding: 14px;
+    color: #dffaff;
+    border: 1px solid rgba(0,234,255,.55);
+    border-radius: 9px;
+    background: var(--hud-glass);
+    box-shadow: 0 0 24px rgba(0,234,255,.15), inset 0 0 18px rgba(0,234,255,.06);
+    backdrop-filter: blur(10px);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.city-hud-title {
+    color: var(--hud-cyan);
+    font-size: 11px;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid rgba(0,234,255,.25);
+}
+.city-hud-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 7px 0;
+    color: #9bb4d8;
+}
+.city-hud-row strong { color: #71ffb6; font-weight: 600; }
+.city-hud-button {
+    width: 100%;
+    margin-top: 9px;
+    padding: 9px;
+    color: var(--hud-cyan);
+    background: rgba(0,234,255,.08);
+    border: 1px solid rgba(0,234,255,.45);
+    border-radius: 5px;
+    cursor: pointer;
+    font: 600 9px 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+.city-hud-button:hover { color: #03101d; background: var(--hud-cyan); }
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 18px 16px;
+}
+.chat-suggestion {
+    padding: 7px 11px;
+    color: #9eefff;
+    border: 1px solid rgba(0,234,255,.3);
+    border-radius: 20px;
+    background: rgba(0,234,255,.06);
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s ease;
+}
+.chat-suggestion:hover {
+    color: #03101d;
+    background: var(--hud-cyan);
+}
+.robo-message {
+    width: fit-content;
+    max-width: 85%;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(0,234,255,.2);
+    border-radius: 12px;
+    background: rgba(0,234,255,.1);
+    line-height: 1.6;
+}
+.answer-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+.answer-button, #restartMission {
+    padding: 10px 16px;
+    color: var(--cyan);
+    background: rgba(0,234,255,.08);
+    border: 1px solid rgba(0,234,255,.45);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.answer-button:hover, #restartMission:hover {
+    color: #03101d;
+    background: var(--cyan);
+}
+.answer-button:disabled { opacity: .6; cursor: default; }
+.mission-display h3, .mission-display h2 { margin: 8px 0; }
+.mission-display p { margin: 10px 0; }
+button:disabled { cursor: default; }
+@media (max-width: 600px) {
+    .city-hud { top: 9px; right: 9px; padding: 10px; width: 190px; font-size: 9px; }
+    .city-hud-title { font-size: 9px; }
+    .chat-suggestions { padding: 0 12px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
